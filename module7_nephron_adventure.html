@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nephron Adventure — Module 7: The Renal System</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f4f0;
+    --bg3: #efede8;
+    --text: #1a1a18;
+    --text2: #5f5e5a;
+    --text3: #888780;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg2: #242422;
+      --bg3: #2e2e2c;
+      --text: #e8e6e0;
+      --text2: #9c9a92;
+      --text3: #6e6c66;
+      --border: rgba(255,255,255,0.12);
+      --border2: rgba(255,255,255,0.22);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  .module-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #E6F1FB;
+    color: #0C447C;
+    margin-bottom: 14px;
+  }
+
+  .game-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .game-subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 24px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade { animation: fadeIn .32s ease forwards; }
+
+  .progress-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #185FA5;
+    border-radius: 3px;
+    transition: width .45s ease;
+  }
+
+  .loc-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .scene-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.35;
+  }
+
+  .scene-body p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .choices {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .choice-btn {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .14s, border-color .14s;
+    margin-bottom: 8px;
+  }
+  .choice-btn:hover { background: var(--bg2); border-color: var(--border2); }
+  .choice-btn.correct { border-color: #1D9E75; border-width: 2px; background: #E1F5EE; color: #085041; }
+  .choice-btn.wrong   { border-color: #E24B4A; border-width: 2px; background: #FCEBEB; color: #791F1F; }
+  .choice-btn.info    { border-style: dashed; color: var(--text2); }
+  .choice-btn:disabled { opacity: .5; cursor: default; }
+
+  .info-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text3);
+    margin-bottom: 3px;
+  }
+
+  .hint-box {
+    background: var(--bg2);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-top: 16px;
+  }
+
+  .reflection-card {
+    background: #E1F5EE;
+    border: 2px solid #1D9E75;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .reflection-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #085041;
+    margin-bottom: 8px;
+  }
+  .reflection-summary {
+    font-size: 13px;
+    color: #085041;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .reflection-divider {
+    height: 1px;
+    background: #9FE1CB;
+    margin-bottom: 12px;
+  }
+  .reflection-prompt-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #085041;
+    margin-bottom: 8px;
+  }
+  .reflection-prompt {
+    font-size: 13px;
+    color: #085041;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  .reflection-format {
+    background: #C0DD97;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #27500A;
+    line-height: 1.65;
+  }
+
+  .restart-link {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text3);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="module-badge">HSC104 · Module 7 · AQF Level 5</div>
+  <h1 class="game-title">The nephron adventure</h1>
+  <p class="game-subtitle">Choose your molecule and navigate the nephron — from filtration to fate.</p>
+  <div class="divider"></div>
+
+  <div id="game"></div>
+
+  <div class="footer">
+    <strong>Content sourced from:</strong> Marieb, E. N., &amp; Keller, S. M. (2021). <em>Essentials of human anatomy and physiology</em> (13th ed., Global ed., Chapter 15, pp. 454–472). Pearson Education.<br>
+    <strong>Learning activity designed for:</strong> HSC104 Anatomy and Physiology 2 · Module 7: The Renal System · AQF Level 5<br>
+    <strong>Created with:</strong> Claude (Anthropic, 2025) — AI disclosure per institutional policy.
+  </div>
+
+</div>
+
+<script>
+const badgeColors = {
+  glucose: { bg:'#FAEEDA', color:'#633806', label:'Glucose' },
+  urea:    { bg:'#FCEBEB', color:'#791F1F', label:'Urea' },
+  protein: { bg:'#E1F5EE', color:'#085041', label:'Plasma protein' },
+  ion:     { bg:'#EEEDFE', color:'#3C3489', label:'Sodium ion (Na⁺)' }
+};
+
+const locColors = {
+  "Glomerulus — Bowman's capsule":                    '#E6F1FB',
+  "Proximal convoluted tubule":                        '#EAF3DE',
+  "Loop of Henle → Collecting duct":                  '#EAF3DE',
+  "Loop of Henle":                                     '#EAF3DE',
+  "Collecting duct":                                   '#EAF3DE',
+  "Glomerulus — efferent arteriole":                   '#E6F1FB',
+  "Glomerulus":                                        '#E6F1FB',
+  "Proximal convoluted tubule → DCT → Collecting duct":'#EAF3DE',
+  "Clinical connection":                               '#EEEDFE',
+  "Liver connection":                                  '#FAEEDA',
+  "Hormonal regulation":                               '#FAEEDA',
+  "Reflection":                                        '#E1F5EE',
+  "default":                                           '#F1EFE8'
+};
+
+const reflections = {
+  glucose: {
+    molecule: 'Glucose',
+    summary: 'You were filtered at the glomerulus, actively reclaimed in the proximal convoluted tubule via sodium-glucose cotransporters, and returned to the bloodstream — never reaching the urine.',
+    prompt: 'In your own words, write a short account of your journey as a glucose molecule through the nephron. Explain what happened at each stage, why you were reclaimed rather than excreted, and what this tells us about the kidney\'s role in maintaining the body\'s energy supply. Use correct anatomical terminology but write as if telling the story to another student who has not yet read Chapter 15.'
+  },
+  urea: {
+    molecule: 'Urea',
+    summary: 'You were filtered at the glomerulus, became progressively more concentrated as water was reabsorbed around you through the tubule segments, and were excreted in urine via the renal pelvis and ureter.',
+    prompt: 'In your own words, write a short account of your journey as a urea molecule. Explain why you were produced in the first place, what happened to your concentration as you travelled through the nephron, and why the kidney\'s strategy of filtering a large volume then reclaiming most of it is more effective than simply filtering a small, precise amount. Use correct anatomical terminology.'
+  },
+  protein: {
+    molecule: 'Plasma protein',
+    summary: 'You were blocked at the filtration membrane, remained in the bloodstream throughout, and exited through the efferent arteriole — you never entered the nephron tubule at all.',
+    prompt: 'In your own words, write a short account of your journey as a plasma protein — specifically, what did NOT happen to you at the glomerulus, and why. Explain the structure of the filtration membrane and why it excludes large proteins. Then explain what would happen to blood pressure and fluid balance if plasma proteins were routinely filtered and lost in urine. Use correct anatomical terminology.'
+  },
+  ion: {
+    molecule: 'Sodium ion (Na⁺)',
+    summary: 'You were filtered at the glomerulus, reabsorbed across multiple nephron segments (primarily the proximal convoluted tubule), and your final fate was determined by hormonal signals at the collecting duct.',
+    prompt: 'In your own words, write a short account of your journey as a sodium ion. Explain which nephron segments reabsorbed you, what percentage was reclaimed at each stage, and how hormonal regulation at the collecting duct determines your final fate. Why is it so important that the body can fine-tune Na⁺ excretion at this final stage? Use correct anatomical terminology.'
+  }
+};
+
+const scenes = [
+  { id:'start', location:'', badge:null,
+    title:'Choose your molecule',
+    text:'You are about to enter the nephron. But first — who are you? Choose your identity wisely. Each molecule has a different fate inside the kidney.',
+    choices:[
+      { label:'Glucose — a useful energy molecule the body wants to keep', next:'glomerulus_glucose' },
+      { label:'Urea — a nitrogen waste product from protein metabolism', next:'glomerulus_urea' },
+      { label:'A large plasma protein — too big to cross most membranes', next:'glomerulus_protein' },
+      { label:'A sodium ion (Na⁺) — an electrolyte the body carefully regulates', next:'glomerulus_ion' }
+    ]
+  },
+  { id:'glomerulus_glucose', location:"Glomerulus — Bowman's capsule", badge:'glucose',
+    title:'You arrive at the glomerulus',
+    text:'You are glucose, swept along in the bloodstream through the afferent arteriole into the glomerulus — a dense knot of fenestrated capillaries surrounded by Bowman\'s capsule. The hydrostatic pressure here is high: around 55 mmHg. You are small enough to pass through the filtration membrane.\n\nYou are squeezed out of the capillary blood and into the filtrate inside Bowman\'s capsule. 180 litres of fluid will pass through this membrane today. You are now part of it.\n\nWhat happens next as the filtrate enters the proximal convoluted tubule?',
+    choices:[
+      { label:'You are immediately excreted — glucose is a waste product', next:'wrong_glucose_pct', correct:false },
+      { label:'You are actively reabsorbed back into the peritubular capillaries — glucose is too valuable to lose', next:'pct_glucose', correct:true },
+      { label:'You travel all the way to the collecting duct unchanged', next:'wrong_glucose_cd', correct:false }
+    ]
+  },
+  { id:'wrong_glucose_pct', location:'Proximal convoluted tubule', badge:'glucose',
+    title:'Not quite',
+    text:'Glucose is not a waste product — it is the body\'s primary energy currency. The proximal convoluted tubule is lined with sodium-glucose cotransporters (SGLTs) that actively reclaim almost 100% of filtered glucose and return it to the peritubular capillaries. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_glucose' }]
+  },
+  { id:'wrong_glucose_cd', location:'Proximal convoluted tubule', badge:'glucose',
+    title:'Not quite',
+    text:'If glucose reached the collecting duct unchanged, it would appear in urine — a condition called glucosuria, which signals that reabsorption capacity has been exceeded. Under normal physiological conditions, the PCT reclaims virtually all filtered glucose. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_glucose' }]
+  },
+  { id:'pct_glucose', location:'Proximal convoluted tubule', badge:'glucose',
+    title:'You are reclaimed',
+    text:'Correct. The cells lining the proximal convoluted tubule are packed with mitochondria and covered in microvilli — a brush border that massively increases surface area. Sodium-glucose cotransporters grab you and pull you out of the filtrate into the tubular cell, then out into the peritubular capillaries.\n\nYou are back in the bloodstream. Safe. You will be delivered to a cell that needs energy.\n\nThe kidney has done its job: it filtered the blood thoroughly, but reclaimed everything useful.',
+    choices:[
+      { label:'What if there was too much glucose to reabsorb? ↗', next:'glucose_overflow', isInfo:true },
+      { label:'Continue to reflection', next:'reflect_glucose' }
+    ]
+  },
+  { id:'glucose_overflow', location:'Clinical connection', badge:'glucose',
+    title:'When the system is overwhelmed',
+    text:'The proximal convoluted tubule has a maximum transport capacity — the transport maximum (Tm) — for glucose. When blood glucose rises above approximately 10 mmol/L, the amount filtered exceeds the Tm. The excess cannot be reabsorbed and appears in urine as glucosuria — one of the diagnostic signs of dysregulated glucose metabolism.\n\nThis is a topic for a later subject. For now, the nephron performs remarkably well within normal physiological conditions.',
+    choices:[{ label:'Continue to reflection', next:'reflect_glucose' }]
+  },
+  { id:'reflect_glucose', location:'Reflection', badge:'glucose', isReflection:true, reflectKey:'glucose',
+    title:'Your journey is complete',
+    choices:[{ label:'Play again with a different molecule', next:'start' }]
+  },
+  { id:'glomerulus_urea', location:"Glomerulus — Bowman's capsule", badge:'urea',
+    title:'You arrive at the glomerulus',
+    text:'You are urea — a small, uncharged molecule produced in the liver when amino acids are broken down. The body needs to get rid of you. You enter the glomerulus through the afferent arteriole and pass easily through the filtration membrane into the filtrate.\n\nAs you travel through the proximal convoluted tubule, water is being heavily reabsorbed around you. What happens to your concentration?',
+    choices:[
+      { label:'Your concentration decreases as water is reabsorbed — you become more dilute', next:'wrong_urea_dilute', correct:false },
+      { label:'Your concentration increases as water is reabsorbed around you — you become more concentrated', next:'urea_concentration', correct:true },
+      { label:'Your concentration stays the same — reabsorption does not affect you', next:'wrong_urea_same', correct:false }
+    ]
+  },
+  { id:'wrong_urea_dilute', location:'Proximal convoluted tubule', badge:'urea',
+    title:'Think again',
+    text:'When water is reabsorbed, the same amount of urea is dissolved in less water — concentration increases, not decreases. This is how the kidney concentrates waste products. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_urea' }]
+  },
+  { id:'wrong_urea_same', location:'Proximal convoluted tubule', badge:'urea',
+    title:'Think again',
+    text:'Concentration depends on amount relative to volume. As water leaves the filtrate through reabsorption, the volume decreases — so the same amount of urea becomes more concentrated. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_urea' }]
+  },
+  { id:'urea_concentration', location:'Loop of Henle → Collecting duct', badge:'urea',
+    title:'You are concentrated and excreted',
+    text:'Correct. As water is reabsorbed in the proximal convoluted tubule and the descending limb of the loop of Henle, you become progressively more concentrated. Some urea is recycled in the inner medulla to help maintain the osmotic gradient — but a significant portion continues to the collecting duct.\n\nAt the collecting duct, more water is reabsorbed (regulated by ADH). You become even more concentrated. You drain into the renal pelvis, then the ureter, then the bladder.\n\nYou have been excreted. The kidney has done its job.',
+    choices:[
+      { label:'Why does the body make urea in the first place? ↗', next:'urea_why', isInfo:true },
+      { label:'Continue to reflection', next:'reflect_urea' }
+    ]
+  },
+  { id:'urea_why', location:'Liver connection', badge:'urea',
+    title:'Why urea?',
+    text:'Amino acids cannot be stored. When the body breaks them down, it removes the nitrogen-containing amino group, producing toxic ammonia (NH₃). The liver converts ammonia into urea via the urea cycle — far less toxic and easily dissolved in blood. The kidneys then filter and excrete it.\n\nThis is organ integration at its best: the liver detoxifies, the kidneys eliminate.',
+    choices:[{ label:'Continue to reflection', next:'reflect_urea' }]
+  },
+  { id:'reflect_urea', location:'Reflection', badge:'urea', isReflection:true, reflectKey:'urea',
+    title:'Your journey is complete',
+    choices:[{ label:'Play again with a different molecule', next:'start' }]
+  },
+  { id:'glomerulus_protein', location:"Glomerulus — Bowman's capsule", badge:'protein',
+    title:'You arrive at the glomerulus',
+    text:'You are a large plasma protein — albumin — sweeping into the glomerulus with the bloodstream. The pressure is high. But the filtration membrane is not a simple sieve — it has a basement membrane and podocytes with filtration slits that block large molecules and negatively charged proteins.\n\nWhat happens to you at the glomerulus?',
+    choices:[
+      { label:'You pass through the filtration membrane into the filtrate', next:'wrong_protein_filtered', correct:false },
+      { label:'You are blocked by the filtration membrane and remain in the blood', next:'protein_blocked', correct:true },
+      { label:'You are broken down into smaller pieces so you can pass through', next:'wrong_protein_broken', correct:false }
+    ]
+  },
+  { id:'wrong_protein_filtered', location:'Glomerulus', badge:'protein',
+    title:'Not quite',
+    text:'Large plasma proteins are excluded by the filtration membrane under normal physiological conditions. The basement membrane and podocyte filtration slits form a selective barrier. If significant protein appears in urine (proteinuria), it signals a problem with the filtration membrane. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_protein' }]
+  },
+  { id:'wrong_protein_broken', location:'Glomerulus', badge:'protein',
+    title:'Not quite',
+    text:'The glomerulus does not break down proteins — it performs mechanical filtration driven by hydrostatic pressure only. Protein metabolism occurs in the liver, not the nephron. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_protein' }]
+  },
+  { id:'protein_blocked', location:'Glomerulus — efferent arteriole', badge:'protein',
+    title:'You stay in the blood',
+    text:'Correct. The filtration membrane excludes you. You remain in the glomerular capillaries and exit through the efferent arteriole into the peritubular capillary network.\n\nThis matters enormously. Plasma proteins like albumin maintain the colloid osmotic pressure of the blood — the force that draws fluid back into capillaries and prevents oedema. If you were filtered and lost in urine, the blood would lose its ability to hold water, and fluid would leak into tissues.\n\nYou have never entered the nephron tubule. You continue circulating, doing your job.',
+    choices:[{ label:'Continue to reflection', next:'reflect_protein' }]
+  },
+  { id:'reflect_protein', location:'Reflection', badge:'protein', isReflection:true, reflectKey:'protein',
+    title:'Your journey is complete',
+    choices:[{ label:'Play again with a different molecule', next:'start' }]
+  },
+  { id:'glomerulus_ion', location:"Glomerulus — Bowman's capsule", badge:'ion',
+    title:'You arrive at the glomerulus',
+    text:'You are a sodium ion (Na⁺) — small, freely filtered, and critically important. The body maintains blood Na⁺ within a very narrow range: approximately 135–145 mmol/L. Too much or too little disrupts nerve and muscle function.\n\nYou pass easily through the filtration membrane into the filtrate. You are now in the nephron.\n\nApproximately 67% of filtered Na⁺ is reabsorbed in which segment?',
+    choices:[
+      { label:'The proximal convoluted tubule — the major site of Na⁺ reabsorption', next:'ion_pct', correct:true },
+      { label:'The collecting duct — this is where fine-tuning of Na⁺ occurs', next:'ion_cd_partial', correct:false },
+      { label:'The loop of Henle — Na⁺ is pumped out in the thick ascending limb', next:'ion_loh_partial', correct:false }
+    ]
+  },
+  { id:'ion_cd_partial', location:'Collecting duct', badge:'ion',
+    title:'Partially correct — but not the major site',
+    text:'The collecting duct fine-tunes the final 2–3% of filtered Na⁺ under aldosterone control — but the bulk of reabsorption happens much earlier. Think about where the most intensive reabsorption occurs across the nephron. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_ion' }]
+  },
+  { id:'ion_loh_partial', location:'Loop of Henle', badge:'ion',
+    title:'Partially correct — but not the major site',
+    text:'Na⁺ and Cl⁻ are actively pumped out in the thick ascending limb — important for building the medullary osmotic gradient — but this accounts for roughly 25% of Na⁺ reabsorption, not the majority. The proximal convoluted tubule handles the bulk. Try again.',
+    choices:[{ label:'Go back and try again', next:'glomerulus_ion' }]
+  },
+  { id:'ion_pct', location:'Proximal convoluted tubule → DCT → Collecting duct', badge:'ion',
+    title:'Correct — the PCT reclaims most of you',
+    text:'The proximal convoluted tubule reabsorbs approximately 67% of filtered Na⁺ via sodium-glucose cotransporters, sodium-hydrogen exchangers, and other carriers. Another 25% is reabsorbed in the loop of Henle. The remaining ~8% reaches the distal convoluted tubule and collecting duct, where aldosterone — released by the adrenal cortex — signals tubule cells to insert more Na⁺ channels and pumps, increasing reabsorption.\n\nToday, blood pressure is normal and Na⁺ is adequate. You are excreted in urine.',
+    choices:[
+      { label:'What if the body needed to keep more Na⁺? ↗', next:'ion_aldosterone', isInfo:true },
+      { label:'Continue to reflection', next:'reflect_ion' }
+    ]
+  },
+  { id:'ion_aldosterone', location:'Hormonal regulation', badge:'ion',
+    title:'Enter aldosterone',
+    text:'If blood pressure drops or Na⁺ levels fall, the renin-angiotensin-aldosterone system (RAAS) is activated. The kidneys release renin, which triggers a cascade ending in aldosterone release from the adrenal cortex. Aldosterone signals collecting duct cells to insert more Na⁺/K⁺-ATPase pumps and ENaC channels — more Na⁺ is reabsorbed, water follows by osmosis, and blood volume and pressure rise.\n\nThis is one of the most elegant examples of hormonal homeostatic regulation in the body.',
+    choices:[{ label:'Continue to reflection', next:'reflect_ion' }]
+  },
+  { id:'reflect_ion', location:'Reflection', badge:'ion', isReflection:true, reflectKey:'ion',
+    title:'Your journey is complete',
+    choices:[{ label:'Play again with a different molecule', next:'start' }]
+  }
+];
+
+const sceneMap = {};
+scenes.forEach(s => sceneMap[s.id] = s);
+let history = [];
+
+function render(id) {
+  const s = sceneMap[id];
+  if (!s) return;
+  history.push(id);
+
+  const progress = id === 'start' ? 0 : Math.min(history.length / 6, 1);
+  const bc  = s.badge ? badgeColors[s.badge] : null;
+  const lc  = locColors[s.location] || locColors['default'];
+
+  let html = '<div class="fade">';
+
+  if (id !== 'start') {
+    html += `<div class="progress-bar"><div class="progress-fill" style="width:${Math.round(progress*100)}%"></div></div>`;
+  }
+
+  if (s.location) {
+    html += '<div class="badges-row">';
+    html += `<span class="loc-badge" style="background:${lc};color:var(--text)">${s.location}</span>`;
+    if (bc) html += `<span class="loc-badge" style="background:${bc.bg};color:${bc.color}">You are: ${bc.label}</span>`;
+    html += '</div>';
+  }
+
+  html += `<div class="scene-title">${s.title}</div>`;
+
+  if (s.isReflection) {
+    const r = reflections[s.reflectKey];
+    html += `
+      <div class="reflection-card">
+        <div class="reflection-label">Your journey as ${r.molecule}</div>
+        <p class="reflection-summary">${r.summary}</p>
+        <div class="reflection-divider"></div>
+        <div class="reflection-prompt-label">MyLearn Discussion — post your story</div>
+        <p class="reflection-prompt">${r.prompt}</p>
+        <div class="reflection-format">
+          <strong>Format:</strong> Written (150–250 words), visual (annotated diagram + short caption), or audio (90 seconds). Post to the Module 7 Discussion board.<br><br>
+          <strong>Peer response:</strong> After posting, read one other student's molecule story and identify one thing they explained that you would add to your own account.
+        </div>
+      </div>`;
+  } else {
+    const paras = s.text ? s.text.split('\n\n') : [];
+    html += '<div class="scene-body">';
+    paras.forEach(p => { html += `<p>${p}</p>`; });
+    html += '</div>';
+  }
+
+  html += '<div class="choices">';
+  s.choices.forEach(c => {
+    const cls = c.isInfo ? 'choice-btn info' : 'choice-btn';
+    html += `<button class="${cls}" onclick="choose('${c.next}','${c.correct===true?'correct':c.correct===false?'wrong':''}',this)">`;
+    if (c.isInfo) html += '<span class="info-label">Explore further</span>';
+    html += `${c.label}</button>`;
+  });
+  html += '</div>';
+
+  if (id === 'start') {
+    html += `<div class="hint-box">Play all four molecules to build a complete picture of filtration, reabsorption, and secretion — the three processes that turn 180 litres of filtrate into 1–2 litres of urine every day. Each path ends with a reflection prompt to post on the MyLearn Discussion board.</div>`;
+  }
+
+  html += '</div>';
+
+  if (id !== 'start') {
+    html += '<button class="restart-link" onclick="restart()">Start over</button>';
+  }
+
+  document.getElementById('game').innerHTML = html;
+}
+
+function choose(next, correctness, btn) {
+  if (correctness === 'correct') {
+    btn.classList.add('correct');
+    document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+    setTimeout(() => render(next), 500);
+  } else if (correctness === 'wrong') {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+    setTimeout(() => render(next), 600);
+  } else {
+    render(next);
+  }
+}
+
+function restart() { history = []; render('start'); }
+
+render('start');
+</script>
+</body>
+</html>
